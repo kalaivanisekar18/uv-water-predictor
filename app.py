@@ -5,7 +5,7 @@ from PIL import Image
 
 st.set_page_config(page_title="UV Water Quality Predictor", layout="centered")
 st.title("UV Water Quality Predictor")
-st.write("UV கிராஃப் படத்தை அப்லோட் செய்து pH, TDS, EC மதிப்புகளைக் கணிக்கவும்.")
+st.write("Upload a UV draph image to predict  pH, TDS, EC.")
 
 @st.cache_resource
 def load_model_and_stats():
@@ -15,7 +15,7 @@ def load_model_and_stats():
 
 model, y_mean, y_std = load_model_and_stats()
 
-uploaded_file = st.file_uploader("UV கிராஃப் படத்தைத் தேர்ந்தெடுக்கவும்", type=["png", "jpg", "jpeg"])
+uploaded_file = st.file_uploader("UV Select a UV graph image", type=["png", "jpg", "jpeg"])
 
 if uploaded_file is not None:
     img = Image.open(uploaded_file).convert("RGB")
